@@ -67,12 +67,12 @@ These are operator-run checks, not automated release workflow gates. Follow [Ins
 
 ## Documentation checks
 
-Use the existing root npm workspace installation. From the repository root:
+Set `DOCS_SITE=kflared` and run these checks in the shared website checkout after installing its dependencies. [Website local development](https://github.com/kode-blox/website#local-development)
 
 ```sh
-npm run lint --workspace @kode-blox/kflared-docs
-npm run types:check --workspace @kode-blox/kflared-docs
-npm run build --workspace @kode-blox/kflared-docs
+npm run lint
+npm run types:check
+npm run build
 ```
 
-The static export is in `docs/out`. Check the landing-page entry points and sidebar, page links, `/api/search`, `/llms.txt`, `/llms-full.txt`, and `/llms.mdx/docs/<page>/content.md` after adding or reorganizing pages. [Release process](/release-process) explains which changes select documentation publication.
+The static export is in the website checkout's `out/` directory. Check the landing-page entry points and sidebar, page links, `/api/search`, `/llms.txt`, `/llms-full.txt`, and `/llms.mdx/docs/<page>/content.md` after adding or reorganizing pages. [Documentation delivery](/release-process#documentation-delivery)

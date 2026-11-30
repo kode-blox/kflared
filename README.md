@@ -13,7 +13,7 @@ Cloudflare edge
   -> workload Services
 ```
 
-See the [KFlared documentation](https://kflared.kodeblox.com), [architecture](docs/content/docs/architecture.md), and [security model](docs/content/docs/security.md) before operating the controller.
+See the [KFlared documentation](https://kflared.kodeblox.com), [architecture](docs/architecture.md), and [security model](docs/security.md) before operating the controller.
 
 ## MVP scope
 
@@ -27,7 +27,7 @@ See the [KFlared documentation](https://kflared.kodeblox.com), [architecture](do
 
 GRPCRoute, wildcard hostnames, HTTPS origins, direct Service backend routing, shared/imported tunnels, externally managed connectors, and native GatewayClass ownership are deferred.
 
-`CloudflareTunnelPrivateRoute` is a separate API for private CIDR routing. It targets a referenced Service's current ClusterIP as a single `/32` route and does not configure public hostnames or HTTPRoutes. See the [private route configuration](docs/content/docs/configuration.md#cloudflaretunnelprivateroute) and [architecture](docs/content/docs/architecture.md#private-network-route). Cloudflare One client enrollment/access policy and the user's Kubernetes credentials remain external prerequisites.
+`CloudflareTunnelPrivateRoute` is a separate API for private CIDR routing. It targets a referenced Service's current ClusterIP as a single `/32` route and does not configure public hostnames or HTTPRoutes. See the [private route configuration](docs/configuration.md#cloudflaretunnelprivateroute) and [architecture](docs/architecture.md#private-network-route). Cloudflare One client enrollment/access policy and the user's Kubernetes credentials remain external prerequisites.
 
 ## Get started
 
@@ -49,7 +49,9 @@ The module targets Go 1.27.0, controller-runtime v0.25.0, Gateway API v1.6.1, an
 ./task.ps1 build
 ```
 
-Generated code and manifests remain Kubebuilder-controlled. Use the pinned controller-gen version from `Taskfile.yaml` and verify the resulting diff. See [testing](docs/content/docs/testing.md) for automated coverage and manual external-service gates. The [docs README](docs/README.md) describes local website authoring and validation.
+Generated code and manifests remain Kubebuilder-controlled. Use the pinned controller-gen version from `Taskfile.yaml` and verify the resulting diff. See [testing](docs/testing.md) for automated coverage and manual external-service gates.
+
+Edit documentation pages and sidebar metadata in `docs/` and assets in `docs/public/`. Set `DOCS_SITE=kflared` in the shared website checkout to preview and validate KFlared docs. [Local development instructions](https://github.com/kode-blox/website#local-development)
 
 The supported Helm chart is rooted at [`charts`](charts). It combines the current Helm starter structure with the controller resources derived from Kubebuilder's Kustomize output. Its plain CRDs live in Helm's special `charts/crds/` directory; pass `--include-crds` when rendering the complete chart.
 

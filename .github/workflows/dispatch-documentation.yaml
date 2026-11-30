@@ -1,0 +1,37 @@
+name: Dispatch Documentation
+
+on:
+  workflow_call:
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to dispatch documentation builds
+        required: true
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create docs dispatch token
+        id: token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: kode-blox
+          repositories: website
+          permission-contents: write
+
+      - name: Dispatch documentation build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          SOURCE_BEFORE: ${{ github.event.before }}
+          SOURCE_AFTER: ${{ github.event.after }}
+        run: |
+          gh api --method POST repos/kode-blox/website/dispatches \
+            --raw-field 'event_type=docs-source-push' \
+            --raw-field 'client_payload[project]=kflared' \
+            --raw-field "client_payload[before]=$SOURCE_BEFORE" \
+            --raw-field "client_payload[after]=$SOURCE_AFTER"

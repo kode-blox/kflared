@@ -259,7 +259,3 @@ charts/*.tgz
 
 # Task-managed build tools
 /bin/
-
-# Documentation application artifacts
-docs/.source/
-docs/next-env.d.ts

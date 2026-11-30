@@ -3,7 +3,7 @@ title: Release process
 description: Follow application and chart version contracts, staged delivery, and documentation publication.
 ---
 
-KFlared's repository-owned [pipeline](https://github.com/kode-blox/kflared/blob/main/.github/workflows/pipeline.yaml) validates changes, delivers development artifacts, and promotes requested versions to production. Application, chart, and documentation delivery are selected independently from the changed files. The workflows call shared actions for mechanics; the repository defines their ordering and inputs.
+KFlared's repository-owned [pipeline](https://github.com/kode-blox/kflared/blob/main/.github/workflows/pipeline.yaml) validates changes, delivers development artifacts, and promotes requested versions to production. Application and chart delivery are selected independently from the changed files. The workflows call shared actions for mechanics; the repository defines their ordering and inputs.
 
 ## Version contracts
 
@@ -13,7 +13,7 @@ KFlared's repository-owned [pipeline](https://github.com/kode-blox/kflared/blob/
 | `charts/VERSION`    | Helm chart version             | Chart version and Git tag/release `chart-v<version>`                                               |
 | `charts/Chart.yaml` | Chart metadata                 | `version` matches the chart authority; `appVersion` identifies the intended controller application |
 
-Application and chart versions can advance independently. CI invokes version validation before building; keep the version authorities and chart `version` consistent and review `appVersion` for the application you intend to deploy. An application-only release need not publish a new chart. The chart uses `appVersion` as its controller image tag unless `image.tag` overrides it, so set that override when deploying a newer application with a retained chart. A digest-qualified `image.repository` is used without appending a tag. Docker builds embed the root application version and commit in the executable. The documentation workspace's npm version is not the controller release authority.
+Application and chart versions can advance independently. CI invokes version validation before building; keep the version authorities and chart `version` consistent and review `appVersion` for the application you intend to deploy. An application-only release need not publish a new chart. The chart uses `appVersion` as its controller image tag unless `image.tag` overrides it, so set that override when deploying a newer application with a retained chart. A digest-qualified `image.repository` is used without appending a tag. Docker builds embed the root application version and commit in the executable.
 
 Development images use `build-<full-commit-SHA>`. Development chart packaging uses the shared action's development mode and sets `appVersion` to that build tag when delivering an application image alongside it. A chart-only delivery retains the committed application metadata.
 
@@ -45,6 +45,6 @@ These dispatches publish artifacts and may update external GitOps state. Select 
 
 ## Documentation delivery
 
-Changes under `docs/`, the root npm manifests and lockfile, `.nvmrc`, or the documentation delivery and preparation workflows select the separate [documentation delivery workflow](https://github.com/kode-blox/kflared/blob/main/.github/workflows/deliver-documentation.yaml). It runs documentation lint, type checks, a production export, and static-site validation independently of application CI. Pull requests validate the export. Pushes to `main` and manual pipeline dispatches from `main` publish `ghcr.io/kode-blox/kflared/docs:build-<full-source-sha>` and update the docs image tag in Landscape. Argo CD reconciles the wrapper for `https://kflared.kodeblox.com`.
+On a push to `main` that changes `docs/`, the Dispatch Documentation workflow notifies `kode-blox/website`. The website pipeline validates the docs from that KFlared commit, publishes `ghcr.io/kode-blox/website/kflared` with the tag `build-<website-sha>-<docs-sha>`, and updates the docs image tag in Landscape. Argo CD reconciles the site at `https://kflared.kodeblox.com`. [Dispatch workflow](https://github.com/kode-blox/kflared/blob/main/.github/workflows/dispatch-documentation.yaml) · [Website delivery](https://github.com/kode-blox/website#ci-and-delivery)
 
-Run the same lint, type, and build commands from the repository root before submitting authored changes; they are listed in [Testing](/testing#documentation-checks). Review sidebar order, internal links, search, and generated Markdown along with the visible page content.
+Run the lint, type, and build checks from the website checkout before submitting authored changes. Review sidebar order, internal links, search, and generated Markdown along with the visible page content. [Documentation checks](/testing#documentation-checks)

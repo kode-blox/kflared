@@ -32,15 +32,12 @@ jobs:
       contents: read
     uses: $/.github/workflows/detect-delivery-changes.yaml
 
-  deliver-documentation:
-    name: Deliver Documentation
-    if: needs.detect-delivery-changes.outputs.documentation-changed == 'true'
+  dispatch-documentation:
+    name: Dispatch Documentation
+    if: github.event_name == 'push' && needs.detect-delivery-changes.outputs.documentation-changed == 'true'
     needs:
       - detect-delivery-changes
-    permissions:
-      contents: read
-      packages: write
-    uses: $/.github/workflows/deliver-documentation.yaml
+    uses: $/.github/workflows/dispatch-documentation.yaml
     secrets:
       GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
 
